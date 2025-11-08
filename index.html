@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Seguridad - GAMA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+        }
+        .warning-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .message {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .consejos {
+            text-align: left;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #4ecdc4;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #45b7af;
+        }
+        .stats {
+            margin-top: 30px;
+            font-size: 0.9em;
+            opacity: 0.8;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="warning-icon">⚠️</div>
+        <h1>¡Esta fue una prueba de seguridad!</h1>
+        
+        <div class="message">
+            <h2>No has pasado la prueba de phishing</h2>
+            <p><strong>Has hecho clic en un enlace de un correo sospechoso.</strong></p>
+            <p>En un escenario real, esto podría haber comprometido la seguridad de la empresa.</p>
+        </div>
+
+        <div class="consejos">
+            <h3>¿Qué debes hacer para evitarlo en el futuro?</h3>
+            <ul>
+                <li>✅ Verificar siempre el remitente del correo</li>
+                <li>✅ Revisar las URLs antes de hacer clic</li>
+                <li>✅ No proporcionar información confidencial por correo</li>
+                <li>✅ Contactar al departamento de TI ante cualquier duda</li>
+                <li>✅ Usar la aplicación oficial del banco para verificar transacciones</li>
+            </ul>
+        </div>
+
+        <div class="stats">
+            <p><strong>Usuario afectado:</strong> <span id="usuario">Usuario de Prueba</span></p>
+            <p><strong>Empresa:</strong> <span id="empresa">GAMA CONSUMIBLES ESPECIALES</span></p>
+            <p><strong>Esta prueba fue realizada el:</strong> <span id="fecha"></span></p>
+            <p><strong>IP de acceso:</strong> <span id="ip"></span></p>
+            <p><strong>Navegador:</strong> <span id="navegador"></span></p>
+        </div>
+
+        <button class="btn" onclick="cerrarVentana()">Entendido</button>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const usuario = urlParams.get('user') || 'Usuario de Prueba';
+        const empresa = urlParams.get('empresa') || 'GAMA CONSUMIBLES ESPECIALES';
+
+        // Mostrar información
+        document.getElementById('usuario').textContent = usuario;
+        document.getElementById('empresa').textContent = empresa;
+        document.getElementById('fecha').textContent = new Date().toLocaleString('es-MX');
+        document.getElementById('navegador').textContent = navigator.userAgent;
+
+        // Obtener IP
+        fetch('https://api.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip').textContent = data.ip;
+                console.log('📊 USUARIO CAYÓ EN PHISHING:', {
+                    usuario: usuario,
+                    empresa: empresa,
+                    ip: data.ip,
+                    fecha: new Date().toISOString(),
+                    userAgent: navigator.userAgent,
+                    url: window.location.href
+                });
+            })
+            .catch(() => {
+                document.getElementById('ip').textContent = 'No disponible';
+            });
+
+        function cerrarVentana() {
+            alert('Por favor, informa al departamento de TI que has recibido esta prueba.');
+        }
+    </script>
+</body>
+</html>
